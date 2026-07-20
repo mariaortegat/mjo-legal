@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tu Kit de Inicio — MJO Legal</title>
+<meta name="robots" content="noindex">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=Parisienne&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+
+<style>
+  :root {
+    --mjo-wine:#6b3243; --mjo-wine-deep:#4f2533;
+    --mjo-espresso:#544944; --mjo-tan:#c4ad9b; --mjo-tan-deep:#a98a73; --mjo-blush:#e7d3cf;
+    --warm-50:#fbf8f4; --warm-100:#f5ede4; --warm-200:#e7d8c9; --warm-300:#d8c5b3;
+    --warm-500:#978172; --warm-600:#6f6259; --warm-800:#3c332f; --warm-900:#2a2320; --white:#ffffff;
+    --ok:#5b7a5b;
+    --text-strong:#3c332f; --text-muted:#6f6259; --text-on-ink:#fbf8f4;
+    --accent-text:#a98a73; --border:#e7d8c9; --border-strong:#d8c5b3;
+    --font-display:'DM Serif Display','Times New Roman',serif;
+    --font-script:'Parisienne','Brush Script MT',cursive;
+    --font-sans:'Montserrat',system-ui,sans-serif;
+    --radius-sm:8px; --radius-md:12px; --radius-lg:18px; --radius-xl:28px; --radius-pill:999px;
+    --shadow-sm:0 2px 8px rgba(60,40,35,.07); --shadow-md:0 8px 24px rgba(60,40,35,.10);
+    --dur:240ms; --ease-out:cubic-bezier(0.22,0.61,0.36,1);
+  }
+
+  *{box-sizing:border-box}
+  body{margin:0;font-family:var(--font-sans);background:var(--warm-50);color:var(--text-strong);-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:var(--font-display);line-height:1.1;letter-spacing:-.01em;margin:0 0 .5em}
+  p{margin:0 0 1em;line-height:1.7}
+
+  /* ---- Screen nav ---- */
+  @media screen {
+    nav{background:var(--warm-50);border-bottom:1px solid var(--border);padding:0 1.5rem;position:sticky;top:0;z-index:50}
+    nav .row{display:flex;align-items:center;justify-content:space-between;height:64px;max-width:900px;margin:0 auto}
+    nav img{height:26px}
+    .print-btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-sans);font-size:.875rem;font-weight:600;color:var(--mjo-wine);background:var(--warm-100);border:1.5px solid var(--border-strong);border-radius:var(--radius-pill);padding:9px 20px;cursor:pointer;transition:all var(--dur) var(--ease-out)}
+    .print-btn:hover{background:var(--mjo-wine);color:var(--warm-50);border-color:var(--mjo-wine)}
+    .kit-wrap{max-width:900px;margin:0 auto;padding:3rem 1.5rem 5rem}
+  }
+
+  /* ---- Print ---- */
+  @media print {
+    nav,.print-btn,.no-print{display:none!important}
+    body{background:white;font-size:11pt}
+    .kit-wrap{max-width:100%;padding:0;margin:0}
+    .kit-section{page-break-inside:avoid;margin-bottom:2em}
+    .check-item{page-break-inside:avoid}
+  }
+
+  /* ---- Confetti header ---- */
+  .kit-header{background:var(--mjo-wine);border-radius:var(--radius-xl);padding:2.5rem 2rem 2rem;margin-bottom:2rem;position:relative;overflow:hidden}
+  .kit-header::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 80% 20%,rgba(196,173,155,.12) 0%,transparent 60%)}
+  .kit-header .eyebrow{font-size:.7rem;letter-spacing:.28em;text-transform:uppercase;color:var(--mjo-tan);font-weight:500;margin:0 0 .75rem}
+  .kit-header h1{font-size:clamp(1.75rem,4vw,2.5rem);color:var(--warm-50);margin:0 0 .5rem}
+  .kit-header .sub{color:#e2cdd0;font-size:.95rem;margin:0}
+  .kit-header .sig{font-family:var(--font-script);font-size:2rem;color:var(--mjo-tan);margin-top:1.2rem;display:block}
+  @media print{.kit-header{background:var(--mjo-wine)!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;border-radius:8px}}
+
+  /* ---- Section headings ---- */
+  .kit-section{margin-bottom:2.5rem}
+  .section-label{display:flex;align-items:center;gap:10px;margin-bottom:1.2rem}
+  .section-label .num{font-family:var(--font-display);font-size:1.5rem;color:var(--mjo-tan);line-height:1;flex-shrink:0}
+  .section-label h2{font-size:1.35rem;color:var(--text-strong);margin:0}
+  .section-label .badge{font-size:.7rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:var(--warm-100);border:1px solid var(--border-strong);border-radius:var(--radius-pill);padding:3px 10px;color:var(--accent-text);flex-shrink:0}
+  .section-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.75rem;box-shadow:var(--shadow-sm)}
+  @media print{.section-card{box-shadow:none;border:1px solid #ccc;border-radius:6px}}
+
+  /* ---- Checklist ---- */
+  .check-list{list-style:none;padding:0;margin:0;display:grid;gap:.85rem}
+  .check-item{display:grid;grid-template-columns:28px 1fr;gap:.75rem;align-items:start;padding:.85rem 1rem;background:var(--warm-50);border:1px solid var(--border);border-radius:var(--radius-md)}
+  @media print{.check-item{background:#faf8f5!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+  .check-item .box{width:22px;height:22px;border:1.5px solid var(--border-strong);border-radius:5px;flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all var(--dur) var(--ease-out)}
+  .check-item .box.done{background:var(--ok);border-color:var(--ok)}
+  .check-item .box.done::after{content:'✓';color:white;font-size:13px;font-weight:700}
+  .check-item .text strong{display:block;font-size:.95rem;font-weight:600;color:var(--text-strong);margin-bottom:2px}
+  .check-item .text span{font-size:.82rem;color:var(--text-muted);line-height:1.5}
+  .check-item .tag{font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;padding:2px 8px;border-radius:var(--radius-pill);margin-left:6px;display:inline-block;vertical-align:middle}
+  .tag-clave{background:#e7eee2;color:#3d5c3d}
+  .tag-antes{background:var(--warm-100);color:var(--accent-text)}
+
+  /* ---- Prompt box ---- */
+  .prompt-intro{font-size:.9rem;color:var(--text-muted);margin-bottom:1rem}
+  .prompt-box{background:var(--warm-50);border:1.5px dashed var(--border-strong);border-radius:var(--radius-md);padding:1.25rem 1.5rem;font-size:.875rem;line-height:1.75;color:var(--text-strong);white-space:pre-wrap;position:relative;font-family:'Courier New',Courier,monospace}
+  .copy-btn{position:absolute;top:.75rem;right:.75rem;font-family:var(--font-sans);font-size:.75rem;font-weight:600;color:var(--mjo-wine);background:var(--warm-100);border:1.5px solid var(--border-strong);border-radius:var(--radius-pill);padding:5px 14px;cursor:pointer;transition:all var(--dur) var(--ease-out)}
+  .copy-btn:hover{background:var(--mjo-wine);color:var(--warm-50);border-color:var(--mjo-wine)}
+  @media print{.copy-btn{display:none}}
+  .prompt-tip{font-size:.82rem;color:var(--text-muted);margin-top:.85rem;display:flex;gap:8px;align-items:baseline}
+  .prompt-tip i{color:var(--mjo-tan);font-size:.9rem;flex-shrink:0}
+
+  /* ---- Errores ---- */
+  .error-item{padding:1.25rem 0;border-bottom:1px solid var(--border);display:grid;grid-template-columns:32px 1fr;gap:1rem}
+  .error-item:last-child{border-bottom:0;padding-bottom:0}
+  .error-item .enum{font-family:var(--font-display);font-size:1.4rem;color:var(--mjo-tan);line-height:1;flex-shrink:0}
+  .error-item h3{font-family:var(--font-sans);font-size:.95rem;font-weight:700;color:var(--text-strong);margin:0 0 .3rem}
+  .error-item .why{font-size:.875rem;color:var(--text-muted);margin:0 0 .5rem}
+  .error-item .fix{font-size:.875rem;color:var(--ok);font-weight:600;display:flex;gap:6px;align-items:baseline;margin:0}
+  .error-item .fix::before{content:'✓';flex-shrink:0}
+
+  /* ---- CTA footer ---- */
+  .kit-footer{background:var(--warm-100);border:1px solid var(--border);border-radius:var(--radius-xl);padding:2rem;text-align:center;margin-top:2rem}
+  .kit-footer h3{font-size:1.4rem;margin-bottom:.5rem}
+  .kit-footer p{font-size:.9rem;color:var(--text-muted);margin:0 0 1.5rem}
+  .btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-sans);font-weight:600;border-radius:var(--radius-pill);padding:14px 30px;font-size:.95rem;cursor:pointer;border:none;text-decoration:none;transition:all var(--dur) var(--ease-out)}
+  .btn-wine{background:var(--mjo-wine);color:var(--warm-50);box-shadow:0 8px 24px rgba(79,37,51,.22)}
+  .btn-wine:hover{background:var(--mjo-wine-deep);transform:translateY(-1px)}
+  @media print{.kit-footer{display:none}}
+</style>
+</head>
+<body>
+
+<!-- NAV (screen only) -->
+<nav>
+  <div class="row">
+    <a href="index.html"><img src="assets/logo-twotone.svg" alt="MJO Legal"></a>
+    <button class="print-btn" onclick="window.print()"><i class="ph ph-printer"></i> Guardar / Imprimir</button>
+  </div>
+</nav>
+
+<div class="kit-wrap">
+
+  <!-- HEADER -->
+  <div class="kit-header">
+    <p class="eyebrow">Kit de inicio · MJO Legal</p>
+    <h1>Registrá tu marca sin errores</h1>
+    <p class="sub">Checklist · Prompt de IA · Los 3 errores más caros</p>
+    <span class="sig">María José</span>
+  </div>
+
+  <!-- SECCIÓN 1: CHECKLIST -->
+  <div class="kit-section">
+    <div class="section-label">
+      <span class="num">01</span>
+      <h2>Checklist antes de pagar el trámite</h2>
+      <span class="badge">Checklist</span>
+    </div>
+    <div class="section-card">
+      <ul class="check-list">
+        <li class="check-item">
+          <div class="box" onclick="this.classList.toggle('done')"></div>
+          <div class="text">
+            <strong>Definí exactamente qué vas a registrar <span class="tag tag-clave">Clave</span></strong>
+            <span>¿El nombre solo? ¿El logo? ¿Los dos? Cada uno es un registro distinto y tiene su costo. Decidilo antes de empezar.</span>
+          </div>
+        </li>
+        <li class="check-item">
+          <div class="box" onclick="this.classList.toggle('done')"></div>
+          <div class="text">
+            <strong>Buscá antecedentes en la base oficial <span class="tag tag-antes">Antes de pagar</span></strong>
+            <span>Buscá tu marca en la base de datos de la oficina de tu país. Si ya existe una igual o similar, te rechazan y perdés la tasa.</span>
+          </div>
+        </li>
+        <li class="check-item">
+          <div class="box" onclick="this.classList.toggle('done')"></div>
+          <div class="text">
+            <strong>Elegí la clase de Niza correcta <span class="tag tag-clave">Clave</span></strong>
+            <span>Las marcas se registran por categorías de productos/servicios (clases). Si elegís la clase equivocada, tu marca queda sin proteger donde importa.</span>
+          </div>
+        </li>
+        <li class="check-item">
+          <div class="box" onclick="this.classList.toggle('done')"></div>
+          <div class="text">
+            <strong>Verificá que el nombre sea registrable</strong>
+            <span>Algunos nombres son genéricos o descriptivos y no se pueden registrar. Ej: "Panadería Artesanal" para una panadería artesanal.</span>
+          </div>
+        </li>
+        <li class="check-item">
+          <div class="box" onclick="this.classList.toggle('done')"></div>
+          <div class="text">
+            <strong>Tenés listo el diseño del logo (si registrás imagen)</strong>
+            <span>Necesitás una imagen en alta resolución, fondo transparente. Si aún no está terminado, registrá el nombre primero.</span>
+          </div>
+        </li>
+        <li class="check-item">
+          <div class="box" onclick="this.classList.toggle('done')"></div>
+          <div class="text">
+            <strong>Prepará tus datos personales o de empresa</strong>
+            <span>Nombre completo, documento, dirección. Si es empresa: razón social y datos del representante legal.</span>
+          </div>
+        </li>
+        <li class="check-item">
+          <div class="box" onclick="this.classList.toggle('done')"></div>
+          <div class="text">
+            <strong>Calculá el costo total del trámite <span class="tag tag-antes">Antes de pagar</span></strong>
+            <span>La tasa oficial depende del país y de la cantidad de clases que registrés. Averiguá el monto exacto antes de entrar al sistema.</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- SECCIÓN 2: PROMPT -->
+  <div class="kit-section">
+    <div class="section-label">
+      <span class="num">02</span>
+      <h2>Prompt listo para copiar</h2>
+      <span class="badge">Copiar en ChatGPT o Claude</span>
+    </div>
+    <div class="section-card">
+      <p class="prompt-intro">Copiá este prompt en ChatGPT, Claude o cualquier IA. Completá los corchetes con tu información y la IA te guía paso a paso:</p>
+      <div style="position:relative">
+        <pre class="prompt-box" id="prompt-text">Quiero registrar mi marca y necesito ayuda para preparar la solicitud. Actuá como un asistente especializado en propiedad intelectual.
+
+Mi información:
+- Nombre de la marca: [escribí el nombre de tu marca]
+- Tipo: [nombre / logo / nombre + logo]
+- Rubro del negocio: [describí a qué se dedica tu negocio]
+- País donde quiero registrarla: [tu país]
+
+Por favor ayudame con estos pasos:
+
+1. ¿Este nombre es registrable? ¿Hay alguna razón por la que podría ser rechazado?
+
+2. ¿En qué clase o clases de Niza debería registrar esta marca según mi rubro? Explicame en lenguaje simple qué cubre cada clase que me recomendás.
+
+3. ¿Cómo busco antecedentes de marcas similares en la base oficial de [tu país]? Dame el paso a paso.
+
+4. ¿Qué documentos voy a necesitar para completar la solicitud?
+
+5. ¿Hay algún error común en solicitudes de este tipo que debería evitar?
+
+Explicame todo en lenguaje simple, sin tecnicismos legales.</pre>
+        <button class="copy-btn" onclick="copyPrompt()">Copiar</button>
+      </div>
+      <p class="prompt-tip"><i class="ph-fill ph-lightbulb"></i> <span>Después de que la IA responda, preguntale: "¿Algo específico que deba saber para registrar esta marca en [tu país]?" para obtener información local más precisa.</span></p>
+    </div>
+  </div>
+
+  <!-- SECCIÓN 3: ERRORES -->
+  <div class="kit-section">
+    <div class="section-label">
+      <span class="num">03</span>
+      <h2>Los 3 errores que cuestan tu registro</h2>
+      <span class="badge">Mini-guía</span>
+    </div>
+    <div class="section-card">
+      <div class="error-item">
+        <div class="enum">01</div>
+        <div>
+          <h3>Registrar en la clase equivocada</h3>
+          <p class="why">Tu marca queda registrada, pero sin protección donde realmente importa. Si alguien usa tu nombre en el rubro que no cubriste, no podés reclamar nada.</p>
+          <p class="fix">Usá el prompt de la sección anterior para pedirle a la IA que te explique qué clase te conviene según tu negocio concreto.</p>
+        </div>
+      </div>
+      <div class="error-item">
+        <div class="enum">02</div>
+        <div>
+          <h3>No buscar antecedentes antes de pagar</h3>
+          <p class="why">Si ya existe una marca igual o similar registrada, la oficina rechaza tu solicitud. Perdés la tasa (que no se devuelve) y el tiempo del trámite.</p>
+          <p class="fix">Buscá en la base oficial de tu país antes de pagar. La checklist de la sección 01 te recuerda exactamente en qué paso hacerlo.</p>
+        </div>
+      </div>
+      <div class="error-item">
+        <div class="enum">03</div>
+        <div>
+          <h3>Llenar la solicitud con errores de datos</h3>
+          <p class="why">Un error en el nombre, el documento o la dirección puede trabar el trámite por meses. Algunas oficinas no avisan hasta mucho después.</p>
+          <p class="fix">Revisá tus datos dos veces antes de enviar. Usá exactamente el nombre y número tal como aparecen en tu documento oficial.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA FINAL -->
+  <div class="kit-footer no-print">
+    <h3>¿Querés hacer el proceso completo?</h3>
+    <p>En el curso te llevo de la mano por cada paso — con ejemplos reales, plantillas y sin tecnicismos.</p>
+    <a class="btn btn-wine" href="index.html#incluye">Ver el curso completo <i class="ph ph-arrow-right"></i></a>
+  </div>
+
+</div><!-- /kit-wrap -->
+
+<script>
+function copyPrompt() {
+  const text = document.getElementById('prompt-text').innerText;
+  navigator.clipboard.writeText(text).then(function() {
+    const btn = document.querySelector('.copy-btn');
+    btn.textContent = '¡Copiado!';
+    setTimeout(function(){ btn.textContent = 'Copiar'; }, 2000);
+  });
+}
+</script>
+</body>
+</html>

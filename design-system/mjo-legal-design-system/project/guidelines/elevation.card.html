@@ -1,0 +1,25 @@
+<!-- @dsCard group="Spacing" viewport="700x200" name="Elevation" subtitle="Warm, low, diffuse shadows — never grey or blue" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; background: var(--bg-page); font-family: var(--font-sans); }
+  .wrap { padding: 30px; display: flex; gap: 28px; align-items: center; }
+  .item { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .box { width: 96px; height: 64px; background: var(--white); border-radius: var(--radius-md); }
+  .lab { font-size: 11px; color: var(--text-muted); }
+  .lab b { color: var(--text-strong); font-weight: 600; display: block; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="item"><div class="box" style="box-shadow:var(--shadow-xs)"></div><div class="lab"><b>xs</b>hairline</div></div>
+    <div class="item"><div class="box" style="box-shadow:var(--shadow-sm)"></div><div class="lab"><b>sm</b>card</div></div>
+    <div class="item"><div class="box" style="box-shadow:var(--shadow-md)"></div><div class="lab"><b>md</b>raised</div></div>
+    <div class="item"><div class="box" style="box-shadow:var(--shadow-lg)"></div><div class="lab"><b>lg</b>overlay</div></div>
+    <div class="item"><div class="box" style="box-shadow:var(--shadow-wine);background:var(--mjo-wine)"></div><div class="lab"><b>wine</b>buttons</div></div>
+  </div>
+</body>
+</html>

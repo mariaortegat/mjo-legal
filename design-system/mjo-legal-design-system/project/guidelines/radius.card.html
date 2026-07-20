@@ -1,0 +1,26 @@
+<!-- @dsCard group="Spacing" viewport="700x170" name="Radius" subtitle="Soft, gentle corners — xs to pill" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; background: var(--bg-page); font-family: var(--font-sans); }
+  .wrap { padding: 24px 30px; display: flex; gap: 22px; align-items: flex-end; }
+  .item { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .box { width: 74px; height: 64px; background: var(--white); border: 1.5px solid var(--mjo-tan); box-shadow: var(--shadow-sm); }
+  .lab { font-size: 11px; color: var(--text-muted); }
+  .lab b { color: var(--text-strong); font-weight: 600; display: block; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="item"><div class="box" style="border-radius:var(--radius-xs)"></div><div class="lab"><b>xs</b>4px</div></div>
+    <div class="item"><div class="box" style="border-radius:var(--radius-sm)"></div><div class="lab"><b>sm</b>8px</div></div>
+    <div class="item"><div class="box" style="border-radius:var(--radius-md)"></div><div class="lab"><b>md</b>12px</div></div>
+    <div class="item"><div class="box" style="border-radius:var(--radius-lg)"></div><div class="lab"><b>lg</b>18px</div></div>
+    <div class="item"><div class="box" style="border-radius:var(--radius-xl)"></div><div class="lab"><b>xl</b>28px</div></div>
+    <div class="item"><div class="box" style="border-radius:var(--radius-pill)"></div><div class="lab"><b>pill</b>999</div></div>
+  </div>
+</body>
+</html>

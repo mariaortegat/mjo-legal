@@ -1,0 +1,35 @@
+<!-- @dsCard group="Brand" viewport="700x190" name="Color principle" subtitle="Café leads, wine for elegance, cream breathes" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; font-family: var(--font-sans); }
+  .wrap { display: grid; grid-template-columns: 1.5fr 1fr 0.8fr 0.8fr; height: 100vh; }
+  .panel { display: flex; align-items: flex-end; padding: 18px 20px; }
+  .panel span { font-size: 12px; letter-spacing: .04em; }
+  .espresso { background: var(--mjo-espresso); }
+  .espresso span { color: var(--mjo-tan); }
+  .cream { background: var(--warm-100); }
+  .cream span { color: var(--text-muted); }
+  .wine { background: var(--mjo-wine); }
+  .wine span { color: var(--mjo-blush); }
+  .tan { background: var(--mjo-tan); }
+  .tan span { color: var(--mjo-wine-deep); }
+  .role { display: block; font-weight: 600; font-size: 13px; margin-bottom: 2px; }
+  .espresso .role { color: var(--warm-50); }
+  .cream .role { color: var(--text-strong); }
+  .wine .role { color: var(--warm-50); }
+  .tan .role { color: var(--mjo-wine-deep); }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="panel espresso"><span><span class="role">Café — lead</span>headers, CTAs, ink, feature surfaces</span></div>
+    <div class="panel cream"><span><span class="role">Cream — base</span>pages, cards, breathing room</span></div>
+    <div class="panel wine"><span><span class="role">Wine — elegance</span>used sparingly</span></div>
+    <div class="panel tan"><span><span class="role">Tan</span>accents</span></div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!-- @dsCard group="Components" viewport="700x340" name="Cards & surfaces" subtitle="Service, step and stat building blocks" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<style>
+  body { margin: 0; background: var(--bg-page); }
+  .wrap { padding: 28px; display: flex; flex-direction: column; gap: 22px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+  .stats { display: flex; gap: 48px; }
+</style>
+</head>
+<body>
+  <div id="root" class="wrap"></div>
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+  <script src="../../_ds_bundle.js"></script>
+  <script type="text/babel">
+    const { ServiceCard, StepCard, StatBlock, Button } = window.MJOLegalDesignSystem_4bcfa9;
+    const Demo = () => (
+      <>
+        <div className="grid">
+          <ServiceCard
+            icon={<i className="ph ph-trademark-registered" />}
+            title="Registro de Marca"
+            footer={<Button variant="ghost" size="sm">Conocer más →</Button>}
+          >
+            Protejo el nombre, logo y esencia de tu proyecto ante la autoridad — sin que tengas que entender de leyes.
+          </ServiceCard>
+          <StepCard step="Paso 1" title="Conversamos">
+            Me cuentas tu idea en lenguaje natural. Yo traduzco lo legal.
+          </StepCard>
+        </div>
+        <div className="stats">
+          <StatBlock value="+200" label="Marcas registradas" />
+          <StatBlock value="98%" label="Tasa de aprobación" />
+          <StatBlock value="15 días" label="Respuesta promedio" />
+        </div>
+      </>
+    );
+    ReactDOM.createRoot(document.getElementById('root')).render(<Demo />);
+  </script>
+</body>
+</html>

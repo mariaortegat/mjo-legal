@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Cuánto tenés en riesgo? — Calculadora de marca | MJO Legal</title>
+<meta name="description" content="Calculá cuánto invertiste en tu negocio y lo que podrías perder si no registrás tu marca. Gratis, en 2 minutos.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=Parisienne&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+
+<style>
+  :root {
+    --mjo-wine:#6b3243; --mjo-wine-deep:#4f2533; --mjo-wine-soft:#7e4252;
+    --mjo-espresso:#544944; --mjo-tan:#c4ad9b; --mjo-tan-deep:#a98a73; --mjo-blush:#e7d3cf;
+    --warm-50:#fbf8f4; --warm-100:#f5ede4; --warm-200:#e7d8c9; --warm-300:#d8c5b3;
+    --warm-500:#978172; --warm-600:#6f6259; --warm-800:#3c332f; --warm-900:#2a2320;
+    --white:#ffffff;
+    --bg-page:#fbf8f4; --text-strong:#3c332f; --text-body:#3c332f; --text-muted:#6f6259;
+    --text-faint:#978172; --text-on-ink:#fbf8f4; --text-on-ink-muted:#d9c4c0;
+    --accent:#544944; --accent-soft:#c4ad9b; --accent-text:#a98a73;
+    --border:#e7d8c9; --border-strong:#d8c5b3;
+    --font-display:'DM Serif Display','Times New Roman',serif;
+    --font-script:'Parisienne','Brush Script MT',cursive;
+    --font-sans:'Montserrat',system-ui,sans-serif;
+    --shadow-sm:0 2px 8px rgba(60,40,35,.06);
+    --shadow-md:0 8px 24px rgba(60,40,35,.10);
+    --shadow-wine:0 14px 34px rgba(79,37,51,.22);
+    --radius-md:12px; --radius-lg:18px; --radius-xl:28px; --radius-pill:999px;
+    --dur:240ms; --ease-out:cubic-bezier(0.22,0.61,0.36,1);
+  }
+  *{box-sizing:border-box} body{margin:0;font-family:var(--font-sans);background:var(--bg-page);color:var(--text-body)}
+  img{max-width:100%;display:block} a{color:var(--accent);text-decoration:none}
+  h1,h2,h3{font-family:var(--font-display);color:var(--text-strong);line-height:1.08;letter-spacing:-.01em;margin:0 0 .5em}
+
+  /* Nav */
+  nav{background:rgba(251,248,244,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 1.5rem;position:sticky;top:0;z-index:50}
+  nav .row{display:flex;align-items:center;justify-content:space-between;height:64px;max-width:1100px;margin:0 auto}
+  nav img{height:26px}
+  nav a.back{font-size:.8rem;color:var(--text-muted);font-weight:500;display:flex;align-items:center;gap:6px}
+  nav a.back:hover{color:var(--mjo-wine)}
+
+  /* Screens */
+  .screen{display:none;animation:fadeUp .35s var(--ease-out) both}
+  .screen.active{display:block}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+  /* ===== SCREEN 1: INPUT ===== */
+  .s1-wrap{max-width:680px;margin:0 auto;padding:3.5rem 1.5rem 5rem}
+  .eyebrow{font-family:var(--font-sans);font-weight:500;font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--accent-text);margin:0 0 1rem;display:block}
+  .s1-wrap h1{font-size:clamp(2rem,4.5vw,3rem);margin-bottom:.75rem}
+  .s1-lead{font-size:1rem;color:var(--text-muted);line-height:1.7;margin:0 0 2.5rem}
+
+  .category-list{display:flex;flex-direction:column;gap:.75rem;margin-bottom:2.5rem}
+
+  .cat-row{background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1rem 1.25rem;display:grid;grid-template-columns:40px 1fr auto;align-items:center;gap:.875rem;transition:border-color var(--dur)}
+  .cat-row:focus-within{border-color:var(--mjo-tan)}
+
+  .cat-icon{width:40px;height:40px;border-radius:10px;background:var(--warm-100);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .cat-icon i{font-size:20px;color:var(--mjo-wine)}
+
+  .cat-info{min-width:0}
+  .cat-label{font-weight:600;font-size:.875rem;color:var(--text-strong);display:block;margin-bottom:.1rem}
+  .cat-hint{font-size:.75rem;color:var(--text-faint);line-height:1.4}
+
+  .cat-input-wrap{display:flex;align-items:center;gap:4px;background:var(--warm-50);border:1px solid var(--border);border-radius:var(--radius-md);padding:0 .75rem;height:42px;min-width:120px}
+  .cat-currency{font-size:.8rem;font-weight:600;color:var(--text-muted);flex-shrink:0}
+  .cat-input{border:none;background:transparent;width:90px;font-size:.95rem;font-weight:600;color:var(--text-strong);font-family:var(--font-sans);text-align:right;outline:none;-moz-appearance:textfield}
+  .cat-input::-webkit-outer-spin-button,.cat-input::-webkit-inner-spin-button{-webkit-appearance:none}
+  .cat-input::placeholder{color:var(--text-faint);font-weight:400}
+
+  .total-preview{background:var(--warm-100);border:1px solid var(--border-strong);border-radius:var(--radius-lg);padding:1.25rem 1.5rem;display:flex;align-items:center;justify-content:space-between;margin-bottom:2rem;gap:1rem;flex-wrap:wrap}
+  .total-label{font-size:.8rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted)}
+  .total-amount{font-family:var(--font-display);font-size:2rem;color:var(--text-strong);letter-spacing:-.02em}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:var(--font-sans);font-weight:600;letter-spacing:.02em;border-radius:var(--radius-pill);padding:16px 36px;font-size:1rem;cursor:pointer;border:none;transition:all var(--dur) var(--ease-out);text-decoration:none;width:100%}
+  .btn-wine{background:var(--mjo-wine);color:var(--warm-50);box-shadow:var(--shadow-wine)}
+  .btn-wine:hover{background:var(--mjo-wine-deep);transform:translateY(-2px)}
+  .btn-outline{background:transparent;color:var(--mjo-wine);border:2px solid var(--mjo-wine);box-shadow:none}
+  .btn-outline:hover{background:var(--warm-100)}
+  .btn-cream{background:var(--warm-50);color:var(--mjo-wine-deep);border:2px solid transparent}
+  .btn-cream:hover{background:var(--white)}
+
+  .s1-note{font-size:.75rem;color:var(--text-faint);text-align:center;margin-top:1rem;line-height:1.6}
+
+  /* ===== SCREEN 2: RESULT ===== */
+  .s2-wrap{max-width:720px;margin:0 auto;padding:3.5rem 1.5rem 5rem}
+
+  .result-hero{background:var(--mjo-wine);border-radius:var(--radius-xl);padding:2.5rem 2rem;text-align:center;margin-bottom:2rem;box-shadow:var(--shadow-wine)}
+  .result-hero .rh-label{font-size:.7rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--mjo-tan);margin-bottom:.75rem;display:block}
+  .result-hero .rh-amount{font-family:var(--font-display);font-size:clamp(3rem,8vw,5rem);color:var(--warm-50);letter-spacing:-.02em;line-height:1;margin-bottom:.5rem;display:block}
+  .result-hero .rh-sub{font-size:1rem;color:#e2cdd0;line-height:1.5;max-width:440px;margin:0 auto 1.5rem}
+  .result-hero .rh-script{font-family:var(--font-script);font-size:1.5rem;color:var(--mjo-tan);display:block;margin-bottom:1.5rem}
+
+  .breakdown{background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.5rem;margin-bottom:1.5rem;box-shadow:var(--shadow-sm)}
+  .breakdown h3{font-family:var(--font-sans);font-size:.8rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted);margin:0 0 1rem}
+  .breakdown-rows{display:flex;flex-direction:column;gap:.5rem}
+  .br-row{display:flex;justify-content:space-between;align-items:center;font-size:.875rem;color:var(--text-muted);padding:.4rem 0;border-bottom:1px solid var(--border)}
+  .br-row:last-child{border-bottom:none}
+  .br-row.total-row{color:var(--text-strong);font-weight:700;font-size:1rem;padding-top:.75rem;margin-top:.25rem;border-bottom:none;border-top:2px solid var(--border-strong)}
+  .br-amount{font-weight:600;color:var(--text-strong)}
+  .br-row.total-row .br-amount{color:var(--mjo-wine);font-family:var(--font-display);font-size:1.25rem}
+
+  .risk-block{background:var(--warm-100);border-left:3px solid var(--mjo-wine);border-radius:0 var(--radius-md) var(--radius-md) 0;padding:1.25rem 1.5rem;margin-bottom:1.5rem}
+  .risk-block h3{font-family:var(--font-sans);font-size:.85rem;font-weight:700;color:var(--mjo-wine);margin:0 0 .75rem;text-transform:uppercase;letter-spacing:.06em}
+  .risk-items{display:flex;flex-direction:column;gap:.6rem}
+  .risk-item{display:flex;gap:.75rem;align-items:flex-start;font-size:.875rem;color:var(--text-body);line-height:1.55}
+  .risk-item i{font-size:18px;color:var(--mjo-wine);margin-top:.1em;flex-shrink:0}
+
+  .cta-block{text-align:center;padding:1rem 0}
+  .cta-block .cta-equation{font-family:var(--font-display);font-size:1.2rem;color:var(--text-strong);margin-bottom:.5rem;font-style:italic}
+  .cta-block .cta-note{font-size:.8rem;color:var(--text-muted);margin-bottom:1.5rem;line-height:1.6}
+  .btn-stack{display:flex;flex-direction:column;gap:.75rem;max-width:400px;margin:0 auto}
+  .recalculate{font-size:.8rem;color:var(--text-faint);cursor:pointer;text-decoration:underline;text-underline-offset:2px;background:none;border:none;font-family:var(--font-sans);margin-top:.5rem;padding:0}
+  .recalculate:hover{color:var(--text-muted)}
+
+  /* Footer */
+  footer{background:var(--warm-900);color:var(--text-on-ink-muted,#d9c4c0);padding:2rem 1.5rem;text-align:center;font-size:.75rem}
+  footer img{height:22px;margin:0 auto .75rem}
+  footer a{color:var(--text-on-ink-muted,#d9c4c0)}
+
+  @media(max-width:560px){
+    .cat-row{grid-template-columns:1fr auto;row-gap:.5rem}
+    .cat-icon{display:none}
+    .cat-input-wrap{min-width:110px}
+    .total-preview{flex-direction:column;text-align:center;gap:.4rem}
+  }
+</style>
+
+<!-- MailerLite Universal — reemplazá [ML_ACCOUNT_ID] con tu número -->
+<script>
+(function(w,d,e,u,f,l,n){w[f]=w[f]||function(){(w[f].q=w[f].q||[])
+.push(arguments);},l=d.createElement(e),l.async=1,l.src=u,
+n=d.getElementsByTagName(e)[0],n.parentNode.insertBefore(l,n);})
+(window,document,'script','https://assets.mailerlite.com/js/universal.js','ml');
+ml('account', '[ML_ACCOUNT_ID]');
+</script>
+</head>
+<body>
+
+<nav>
+  <div class="row">
+    <a href="index.html"><img src="assets/logo-twotone.svg" alt="MJO Legal"></a>
+    <a class="back" href="index.html"><i class="ph ph-arrow-left"></i> Volver</a>
+  </div>
+</nav>
+
+<!-- ===== SCREEN 1: INGRESO DE DATOS ===== -->
+<div class="screen active" id="screen-input">
+  <div class="s1-wrap">
+    <span class="eyebrow">Calculadora de riesgo · Gratis</span>
+    <h1>¿Cuánto tenés en riesgo si no registrás tu marca?</h1>
+    <p class="s1-lead">Sumá lo que ya invertiste en construir tu marca. El número que vas a ver al final va a darte una razón muy concreta para actuar.</p>
+
+    <div class="category-list" id="category-list">
+
+      <div class="cat-row">
+        <div class="cat-icon"><i class="ph ph-paint-brush"></i></div>
+        <div class="cat-info">
+          <span class="cat-label">Logo e identidad visual</span>
+          <span class="cat-hint">Diseñador/a, freelancer, agencia o tu propio tiempo</span>
+        </div>
+        <div class="cat-input-wrap">
+          <span class="cat-currency">$</span>
+          <input class="cat-input" type="number" min="0" placeholder="0" data-label="Logo e identidad" oninput="updateTotal()">
+        </div>
+      </div>
+
+      <div class="cat-row">
+        <div class="cat-icon"><i class="ph ph-package"></i></div>
+        <div class="cat-info">
+          <span class="cat-label">Empaques y packaging</span>
+          <span class="cat-hint">Cajas, bolsas, stickers, etiquetas con tu marca</span>
+        </div>
+        <div class="cat-input-wrap">
+          <span class="cat-currency">$</span>
+          <input class="cat-input" type="number" min="0" placeholder="0" data-label="Empaques" oninput="updateTotal()">
+        </div>
+      </div>
+
+      <div class="cat-row">
+        <div class="cat-icon"><i class="ph ph-note-pencil"></i></div>
+        <div class="cat-info">
+          <span class="cat-label">Papelería y materiales</span>
+          <span class="cat-hint">Tarjetas, folletos, carteles, uniformes con tu logo</span>
+        </div>
+        <div class="cat-input-wrap">
+          <span class="cat-currency">$</span>
+          <input class="cat-input" type="number" min="0" placeholder="0" data-label="Papelería" oninput="updateTotal()">
+        </div>
+      </div>
+
+      <div class="cat-row">
+        <div class="cat-icon"><i class="ph ph-megaphone"></i></div>
+        <div class="cat-info">
+          <span class="cat-label">Publicidad en redes sociales</span>
+          <span class="cat-hint">Anuncios en Instagram, Facebook, TikTok, Google</span>
+        </div>
+        <div class="cat-input-wrap">
+          <span class="cat-currency">$</span>
+          <input class="cat-input" type="number" min="0" placeholder="0" data-label="Publicidad" oninput="updateTotal()">
+        </div>
+      </div>
+
+      <div class="cat-row">
+        <div class="cat-icon"><i class="ph ph-storefront"></i></div>
+        <div class="cat-info">
+          <span class="cat-label">Mercaditos, ferias y eventos</span>
+          <span class="cat-hint">Stand, inscripciones, traslado, decoración</span>
+        </div>
+        <div class="cat-input-wrap">
+          <span class="cat-currency">$</span>
+          <input class="cat-input" type="number" min="0" placeholder="0" data-label="Ferias y eventos" oninput="updateTotal()">
+        </div>
+      </div>
+
+      <div class="cat-row">
+        <div class="cat-icon"><i class="ph ph-star"></i></div>
+        <div class="cat-info">
+          <span class="cat-label">Colaboraciones con influencers</span>
+          <span class="cat-hint">Pago en efectivo, productos enviados o canjes</span>
+        </div>
+        <div class="cat-input-wrap">
+          <span class="cat-currency">$</span>
+          <input class="cat-input" type="number" min="0" placeholder="0" data-label="Influencers" oninput="updateTotal()">
+        </div>
+      </div>
+
+      <div class="cat-row">
+        <div class="cat-icon"><i class="ph ph-camera"></i></div>
+        <div class="cat-info">
+          <span class="cat-label">Fotografía y contenido</span>
+          <span class="cat-hint">Sesiones de fotos, video, edición</span>
+        </div>
+        <div class="cat-input-wrap">
+          <span class="cat-currency">$</span>
+          <input class="cat-input" type="number" min="0" placeholder="0" data-label="Fotografía" oninput="updateTotal()">
+        </div>
+      </div>
+
+      <div class="cat-row">
+        <div class="cat-icon"><i class="ph ph-globe"></i></div>
+        <div class="cat-info">
+          <span class="cat-label">Página web o tienda online</span>
+          <span class="cat-hint">Diseño, desarrollo, dominio con tu nombre de marca</span>
+        </div>
+        <div class="cat-input-wrap">
+          <span class="cat-currency">$</span>
+          <input class="cat-input" type="number" min="0" placeholder="0" data-label="Web y tienda" oninput="updateTotal()">
+        </div>
+      </div>
+
+      <div class="cat-row">
+        <div class="cat-icon"><i class="ph ph-plus-circle"></i></div>
+        <div class="cat-info">
+          <span class="cat-label">Otros</span>
+          <span class="cat-hint">Cualquier otra inversión en construir tu marca</span>
+        </div>
+        <div class="cat-input-wrap">
+          <span class="cat-currency">$</span>
+          <input class="cat-input" type="number" min="0" placeholder="0" data-label="Otros" oninput="updateTotal()">
+        </div>
+      </div>
+
+    </div>
+
+    <div class="total-preview">
+      <span class="total-label">Total invertido en tu marca</span>
+      <span class="total-amount" id="total-preview-amount">$ 0</span>
+    </div>
+
+    <button class="btn btn-wine" onclick="showResult()">
+      Ver mi riesgo real <i class="ph ph-arrow-right"></i>
+    </button>
+    <p class="s1-note">Tus datos no se guardan ni se envían a ningún lado.<br>Este cálculo es solo para vos.</p>
+  </div>
+</div>
+
+<!-- ===== SCREEN 2: RESULTADO ===== -->
+<div class="screen" id="screen-result">
+  <div class="s2-wrap">
+
+    <div class="result-hero">
+      <span class="rh-label">Tu inversión en riesgo</span>
+      <span class="rh-amount" id="result-amount">$ 0</span>
+      <p class="rh-sub">
+        Todo esto — el logo, el packaging, las fotos, las ferias — está construido sobre un nombre que todavía no es tuyo legalmente.
+      </p>
+      <span class="rh-script">eso tiene solución</span>
+      <a class="btn btn-cream" href="index.html#incluye" style="max-width:340px;margin:0 auto">
+        Proteger mi inversión por $97 <i class="ph ph-arrow-right"></i>
+      </a>
+    </div>
+
+    <div class="breakdown" id="breakdown-block">
+      <h3>Tu inversión, rubro por rubro</h3>
+      <div class="breakdown-rows" id="breakdown-rows"></div>
+    </div>
+
+    <div class="risk-block">
+      <h3>¿Qué puede pasar si no registrás?</h3>
+      <div class="risk-items">
+        <div class="risk-item">
+          <i class="ph ph-x-circle"></i>
+          <span><strong>Alguien registra tu nombre antes que vos.</strong> Es legal y pasa más seguido de lo que pensás. Si eso ocurre, tenés que cambiar de nombre — y todo lo que ves arriba se convierte en basura.</span>
+        </div>
+        <div class="risk-item">
+          <i class="ph ph-file-x"></i>
+          <span><strong>Tu solicitud es rechazada por un error técnico.</strong> Perdés la tasa del trámite (que no se devuelve) y tenés que empezar desde cero.</span>
+        </div>
+        <div class="risk-item">
+          <i class="ph ph-warning"></i>
+          <span><strong>No podés crecer con tranquilidad.</strong> Sin registro, no podés defender tu marca legalmente si alguien la copia, ni usarla para licencias, franquicias o inversores.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="cta-block">
+      <p class="cta-equation" id="cta-equation">Para proteger $ 0 invertidos, el curso cuesta $97.</p>
+      <p class="cta-note">Es el seguro más barato que existe para tu negocio.<br>Y lo hacés vos misma, a tu ritmo, desde donde estés.</p>
+      <div class="btn-stack">
+        <a class="btn btn-wine" href="index.html#incluye">
+          Sí, quiero registrar mi marca <i class="ph ph-arrow-right"></i>
+        </a>
+        <button class="btn btn-outline ml-onclick-form" onclick="ml('show', 'Fooa7P', true)">
+          Antes, quiero el kit gratuito <i class="ph ph-gift"></i>
+        </button>
+      </div>
+      <button class="recalculate" onclick="resetCalculator()">Recalcular con otros valores</button>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  <img src="assets/logo-cream.svg" alt="MJO Legal">
+  <p>© 2026 MJO Legal · <a href="index.html">Ver el curso</a></p>
+</footer>
+
+<script>
+  var categories = [];
+
+  function getInputs() {
+    return Array.from(document.querySelectorAll('.cat-input'));
+  }
+
+  function updateTotal() {
+    var total = 0;
+    getInputs().forEach(function(inp) {
+      var v = parseFloat(inp.value) || 0;
+      if (v > 0) total += v;
+    });
+    document.getElementById('total-preview-amount').textContent = '$ ' + formatNum(total);
+  }
+
+  function formatNum(n) {
+    return n.toLocaleString('es-AR', {minimumFractionDigits: 0, maximumFractionDigits: 0});
+  }
+
+  function showResult() {
+    var inputs = getInputs();
+    var total = 0;
+    var rows = [];
+
+    inputs.forEach(function(inp) {
+      var v = parseFloat(inp.value) || 0;
+      if (v > 0) {
+        total += v;
+        rows.push({ label: inp.dataset.label, amount: v });
+      }
+    });
+
+    if (total === 0) {
+      alert('Ingresá al menos un monto para ver tu riesgo real.');
+      return;
+    }
+
+    // Render breakdown
+    var html = '';
+    rows.forEach(function(r) {
+      html += '<div class="br-row"><span>' + r.label + '</span><span class="br-amount">$ ' + formatNum(r.amount) + '</span></div>';
+    });
+    html += '<div class="br-row total-row"><span>Total en riesgo</span><span class="br-amount">$ ' + formatNum(total) + '</span></div>';
+    document.getElementById('breakdown-rows').innerHTML = html;
+
+    // Update hero amounts
+    document.getElementById('result-amount').textContent = '$ ' + formatNum(total);
+    document.getElementById('cta-equation').textContent =
+      'Para proteger $ ' + formatNum(total) + ' invertidos, el curso cuesta $97.';
+
+    // Show result screen
+    document.getElementById('screen-input').classList.remove('active');
+    document.getElementById('screen-result').classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function resetCalculator() {
+    getInputs().forEach(function(inp) { inp.value = ''; });
+    updateTotal();
+    document.getElementById('screen-result').classList.remove('active');
+    document.getElementById('screen-input').classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+
+</body>
+</html>

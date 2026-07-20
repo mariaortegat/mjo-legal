@@ -1,0 +1,66 @@
+/* ============================================================
+   MJO LEGAL — Color tokens
+   Warm, editorial palette drawn from the brand logo:
+   burgundy wine, espresso taupe, and a nude/tan accent.
+   ============================================================ */
+:root {
+  /* —— Brand core —————————————————————————————— */
+  --mjo-wine: #6b3243;        /* primary brand — burgundy/aubergine */
+  --mjo-wine-deep: #4f2533;   /* darker wine, for text on light */
+  --mjo-wine-soft: #7e4252;   /* lighter wine, hovers / tints */
+  --mjo-espresso: #544944;    /* warm dark taupe — alt ink */
+  --mjo-espresso-soft: #6f6259;
+  --mjo-tan: #c4ad9b;         /* nude/tan accent (the "legal" script) */
+  --mjo-tan-deep: #a98a73;    /* deeper tan for text/lines on cream */
+  --mjo-blush: #e7d3cf;       /* soft dusty rose */
+
+  /* —— Warm neutrals (cream → ink) ——————————————— */
+  --warm-50:  #fbf8f4;   /* page cream */
+  --warm-100: #f5ede4;   /* card / raised cream */
+  --warm-150: #efe4d8;
+  --warm-200: #e7d8c9;   /* hairlines on cream */
+  --warm-300: #d8c5b3;
+  --warm-400: #b9a08c;
+  --warm-500: #978172;
+  --warm-600: #6f6259;
+  --warm-700: #544944;   /* espresso ink */
+  --warm-800: #3c332f;
+  --warm-900: #2a2320;   /* near-black, warm */
+  --white: #ffffff;
+
+  /* —— Semantic accents ————————————————————————— */
+  --ok:    #5b7a5b;      /* sage green */
+  --ok-bg: #e7eee2;
+  --warn:  #b9803a;      /* amber/ochre */
+  --warn-bg: #f5e7d2;
+  --danger: #a23b3b;     /* muted brick */
+  --danger-bg: #f3dcd8;
+  --info: var(--mjo-wine);
+  --info-bg: #f0e2e2;
+
+  /* —— Semantic aliases (use these in UI) ———————————— */
+  --bg-page: var(--warm-50);
+  --bg-raised: var(--warm-100);
+  --surface-card: var(--white);
+  --surface-card-cream: var(--warm-100);
+  --surface-ink: var(--mjo-espresso);      /* dark/feature surfaces — espresso leads */
+  --surface-ink-wine: var(--mjo-wine);     /* wine reserved as an elegance accent */
+  --surface-ink-espresso: var(--warm-900);
+
+  --text-strong: var(--warm-800);          /* espresso ink for headings */
+  --text-body: var(--warm-800);
+  --text-muted: var(--warm-600);
+  --text-faint: var(--warm-500);
+  --text-on-ink: var(--warm-50);
+  --text-on-ink-muted: #d9c4c0;
+
+  --accent: var(--mjo-espresso);           /* espresso is the lead action color */
+  --accent-wine: var(--mjo-wine);          /* wine = restrained elegance accent */
+  --accent-soft: var(--mjo-tan);
+  --accent-text: var(--mjo-tan-deep);
+
+  --border: var(--warm-200);
+  --border-strong: var(--warm-300);
+  --border-ink: rgba(79,37,51,0.18);
+  --ring: rgba(84,73,68,0.28);             /* focus ring (espresso) */
+}
